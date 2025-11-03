@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Container from "./Container";
 import Title from "./Title";
 import CategoryList from "./shop/CategoryList";
-import { useSearchParams } from "next/navigation";
 import BrandList from "./shop/BrandList";
 import PriceList from "./shop/PriceList";
 import { Loader2 } from "lucide-react";
@@ -17,15 +16,11 @@ interface Props {
   products: any[];
 }
 const Shop = ({ categories, brands, products }: Props) => {
-  const searchParams = useSearchParams();
-  const brandParams = searchParams?.get("brand");
-  const categoryParams = searchParams?.get("category");
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(
-    categoryParams || null
-  );
-  const [selectedBrand, setSelectedBrand] = useState<string | null>(
-    brandParams || null
-  );
+  // const searchParams = useSearchParams();
+  // const brandParams = searchParams?.get("brand");
+  // const categoryParams = searchParams?.get("category");
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [selectedPrice, setSelectedPrice] = useState<string | null>(null);
 
   return (

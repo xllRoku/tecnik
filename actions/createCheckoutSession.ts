@@ -1,8 +1,6 @@
 "use server";
 
 import stripe from "@/lib/stripe";
-import { Address } from "@/sanity.types";
-import { urlFor } from "@/sanity/lib/image";
 import { CartItem } from "@/store";
 import Stripe from "stripe";
 
@@ -11,7 +9,7 @@ export interface Metadata {
   customerName: string;
   customerEmail: string;
   clerkUserId?: string;
-  address?: Address | null;
+  address?: any | null;
 }
 
 export interface GroupedCartItems {
@@ -45,9 +43,7 @@ export async function createCheckoutSession(
       invoice_creation: {
         enabled: true,
       },
-      success_url: `${
-        process.env.NEXT_PUBLIC_BASE_URL
-      }/success?session_id={CHECKOUT_SESSION_ID}&orderNumber=${metadata.orderNumber}`,
+      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}&orderNumber=${metadata.orderNumber}`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/cart`,
       line_items: items?.map((item) => ({
         price_data: {
@@ -59,7 +55,7 @@ export async function createCheckoutSession(
             metadata: { id: item?.product?._id },
             images:
               item?.product?.images && item?.product?.images?.length > 0
-                ? [urlFor(item?.product?.images[0]).url()]
+                ? [item?.product?.images[0]?.url()]
                 : undefined,
           },
         },

@@ -1,6 +1,5 @@
 import { Metadata } from "@/actions/createCheckoutSession";
 import stripe from "@/lib/stripe";
-import { backendClient } from "@/sanity/lib/backendClient";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
@@ -102,46 +101,46 @@ async function createOrderInSanity(
   }
   //   Create order in Sanity
 
-  const order = await backendClient.create({
-    _type: "order",
-    orderNumber,
-    stripeCheckoutSessionId: id,
-    stripePaymentIntentId: payment_intent,
-    customerName,
-    stripeCustomerId: customerEmail,
-    clerkUserId: clerkUserId,
-    email: customerEmail,
-    currency,
-    amountDiscount: total_details?.amount_discount
-      ? total_details.amount_discount / 100
-      : 0,
+  // const order = await backendClient.create({
+  //   _type: "order",
+  //   orderNumber,
+  //   stripeCheckoutSessionId: id,
+  //   stripePaymentIntentId: payment_intent,
+  //   customerName,
+  //   stripeCustomerId: customerEmail,
+  //   clerkUserId: clerkUserId,
+  //   email: customerEmail,
+  //   currency,
+  //   amountDiscount: total_details?.amount_discount
+  //     ? total_details.amount_discount / 100
+  //     : 0,
 
-    products: sanityProducts,
-    totalPrice: amount_total ? amount_total / 100 : 0,
-    status: "paid",
-    orderDate: new Date().toISOString(),
-    invoice: invoice
-      ? {
-          id: invoice.id,
-          number: invoice.number,
-          hosted_invoice_url: invoice.hosted_invoice_url,
-        }
-      : null,
-    address: parsedAddress
-      ? {
-          state: parsedAddress.state,
-          zip: parsedAddress.zip,
-          city: parsedAddress.city,
-          address: parsedAddress.address,
-          name: parsedAddress.name,
-        }
-      : null,
-  });
+  //   products: sanityProducts,
+  //   totalPrice: amount_total ? amount_total / 100 : 0,
+  //   status: "paid",
+  //   orderDate: new Date().toISOString(),
+  //   invoice: invoice
+  //     ? {
+  //         id: invoice.id,
+  //         number: invoice.number,
+  //         hosted_invoice_url: invoice.hosted_invoice_url,
+  //       }
+  //     : null,
+  //   address: parsedAddress
+  //     ? {
+  //         state: parsedAddress.state,
+  //         zip: parsedAddress.zip,
+  //         city: parsedAddress.city,
+  //         address: parsedAddress.address,
+  //         name: parsedAddress.name,
+  //       }
+  //     : null,
+  // });
 
   // Update stock levels in Sanity
 
   await updateStockLevels(stockUpdates);
-  return order;
+  return;
 }
 
 // Function to update stock levels
@@ -151,7 +150,10 @@ async function updateStockLevels(
   for (const { productId, quantity } of stockUpdates) {
     try {
       // Fetch current stock
-      const product = await backendClient.getDocument(productId);
+
+      // const product = await backendClient.getDocument(productId);
+
+      const product: any = {};
 
       if (!product || typeof product.stock !== "number") {
         console.warn(
@@ -163,7 +165,7 @@ async function updateStockLevels(
       const newStock = Math.max(product.stock - quantity, 0); // Ensure stock does not go negative
 
       // Update stock in Sanity
-      await backendClient.patch(productId).set({ stock: newStock }).commit();
+      // await backendClient.patch(productId).set({ stock: newStock }).commit();
     } catch (error) {
       console.error(`Failed to update stock for product ${productId}:`, error);
     }

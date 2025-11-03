@@ -1,18 +1,4 @@
 import Container from "@/components/Container";
-import Title from "@/components/Title";
-import { SINGLE_BLOG_QUERYResult } from "@/sanity.types";
-import { urlFor } from "@/sanity/lib/image";
-import {
-  getBlogCategories,
-  getOthersBlog,
-  getSingleBlog,
-} from "@/sanity/queries";
-import dayjs from "dayjs";
-import { Calendar, ChevronLeftIcon, Pencil } from "lucide-react";
-import { PortableText } from "next-sanity";
-import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import React from "react";
 
 const SingleBlogPage = async ({
@@ -21,13 +7,14 @@ const SingleBlogPage = async ({
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
-  const blog: SINGLE_BLOG_QUERYResult = await getSingleBlog(slug);
-  if (!blog) return notFound();
+  // const blog: any = await getSingleBlog(slug);
+  // if (!blog) return notFound();
 
   return (
     <div className="py-10">
       <Container className="grid grid-cols-1 lg:grid-cols-4 gap-5">
-        <div className="md:col-span-3">
+        blog right
+        {/* <div className="md:col-span-3">
           {blog?.mainImage && (
             <Image
               src={urlFor(blog?.mainImage).url()}
@@ -184,20 +171,21 @@ const SingleBlogPage = async ({
               </div>
             </div>
           </div>
-        </div>
-        <BlogLeft slug={slug} />
+        </div> */}
+        {/* <BlogLeft slug={slug} /> */}
       </Container>
     </div>
   );
 };
 
 const BlogLeft = async ({ slug }: { slug: string }) => {
-  const categories = await getBlogCategories();
-  const blogs = await getOthersBlog(slug, 5);
+  // const categories = await getBlogCategories();
+  // const blogs = await getOthersBlog(slug, 5);
 
   return (
     <div>
-      <div className="border border-lightColor p-5 rounded-md">
+      blog left
+      {/* <div className="border border-lightColor p-5 rounded-md">
         <Title className="text-base">Blog Categories</Title>
         <div className="space-y-2 mt-2">
           {categories?.map(({ blogcategories }, index) => (
@@ -235,7 +223,7 @@ const BlogLeft = async ({ slug }: { slug: string }) => {
             </Link>
           ))}
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

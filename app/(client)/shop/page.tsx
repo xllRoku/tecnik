@@ -1,13 +1,15 @@
 import Shop from "@/components/Shop";
-import { getAllBrands, getCategories } from "@/sanity/queries";
+import { getProducts } from "@/services";
 import React from "react";
-import { getProducts } from "../page";
 
 const ShopPage = async () => {
-  const categories = await getCategories();
-  const brands = await getAllBrands();
+  // const categories = await getCategories();
+  // const brands = await getAllBrands();
 
   const products = await getProducts();
+
+  const categories: any[] = [];
+  const brands: any[] = [];
 
   return (
     <div className="bg-white">

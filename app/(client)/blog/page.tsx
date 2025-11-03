@@ -1,7 +1,5 @@
 import Container from "@/components/Container";
 import Title from "@/components/Title";
-import { urlFor } from "@/sanity/lib/image";
-import { getAllBlogs } from "@/sanity/queries";
 import dayjs from "dayjs";
 import { Calendar } from "lucide-react";
 import Image from "next/image";
@@ -9,7 +7,8 @@ import Link from "next/link";
 import React from "react";
 
 const BlogPage = async () => {
-  const blogs = await getAllBlogs(6);
+  // const blogs = await getAllBlogs(6);
+  const blogs: any[] = [];
 
   return (
     <div>
@@ -20,7 +19,7 @@ const BlogPage = async () => {
             <div key={blog?._id} className="rounded-md overflow-hidden group">
               {blog?.mainImage && (
                 <Image
-                  src={urlFor(blog?.mainImage).url()}
+                  src={blog?.mainImage?.url()}
                   alt="blogImage"
                   width={500}
                   height={500}
@@ -30,7 +29,7 @@ const BlogPage = async () => {
               <div className="bg-gray-100 p-5">
                 <div className="text-xs flex items-center gap-5">
                   <div className="flex items-center relative group cursor-pointer">
-                    {blog?.blogcategories?.map((item, index) => (
+                    {blog?.blogcategories?.map((item: any, index: number) => (
                       <p
                         key={index}
                         className="font-semibold text-shop_dark_green tracking-wider"

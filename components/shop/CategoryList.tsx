@@ -1,11 +1,10 @@
-import { Category } from "@/sanity.types";
 import React from "react";
 import Title from "../Title";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
 
 interface Props {
-  categories: Category[];
+  categories: any[];
   selectedCategory?: string | null;
   setSelectedCategory: React.Dispatch<React.SetStateAction<string | null>>;
 }
@@ -34,7 +33,11 @@ const CategoryList = ({
             />
             <Label
               htmlFor={category?.slug?.current}
-              className={`${selectedCategory === category?.slug?.current ? "font-semibold text-shop_dark_green" : "font-normal"}`}
+              className={`${
+                selectedCategory === category?.slug?.current
+                  ? "font-semibold text-shop_dark_green"
+                  : "font-normal"
+              }`}
             >
               {category?.title}
             </Label>

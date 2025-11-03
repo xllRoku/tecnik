@@ -1,11 +1,10 @@
-import { BRANDS_QUERYResult } from "@/sanity.types";
 import React from "react";
 import Title from "../Title";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
 
 interface Props {
-  brands: BRANDS_QUERYResult;
+  brands: any[] | null | undefined;
   selectedBrand?: string | null;
   setSelectedBrand: React.Dispatch<React.SetStateAction<string | null>>;
 }
@@ -15,7 +14,7 @@ const BrandList = ({ brands, selectedBrand, setSelectedBrand }: Props) => {
     <div className="w-full bg-white p-5">
       <Title className="text-base font-black">Brands</Title>
       <RadioGroup value={selectedBrand || ""} className="mt-2 space-y-1">
-        {brands?.map((brand) => (
+        {brands?.map((brand: any) => (
           <div
             key={brand?._id}
             onClick={() => setSelectedBrand(brand?.slug?.current as string)}
@@ -28,7 +27,11 @@ const BrandList = ({ brands, selectedBrand, setSelectedBrand }: Props) => {
             />
             <Label
               htmlFor={brand?.slug?.current}
-              className={`${selectedBrand === brand?.slug?.current ? "font-semibold text-shop_dark_green" : "font-normal"}`}
+              className={`${
+                selectedBrand === brand?.slug?.current
+                  ? "font-semibold text-shop_dark_green"
+                  : "font-normal"
+              }`}
             >
               {brand?.title}
             </Label>

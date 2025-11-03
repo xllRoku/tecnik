@@ -1,5 +1,3 @@
-import { Product } from "@/sanity.types";
-import { getBrand } from "@/sanity/queries";
 import React from "react";
 import {
   Accordion,
@@ -10,12 +8,11 @@ import {
 
 const ProductCharacteristics = async ({
   product,
+  brand,
 }: {
-  product: Product | null | undefined;
+  product: any;
+  brand: any;
 }) => {
-  const brand = await getBrand(product?.slug?.current as string);
-  console.log(brand);
-
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="item-1">
