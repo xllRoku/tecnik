@@ -10,49 +10,81 @@ import MobileMenu from "./MobileMenu";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { ClerkLoaded, SignedIn, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
-import { Logs } from "lucide-react";
+import { Logs, Search, ShoppingCart } from "lucide-react";
 import { getMyOrders } from "@/sanity/queries";
 
 const Header = async () => {
-  const user = await currentUser();
-  const { userId } = await auth();
-  let orders = null;
-  if (userId) {
-    orders = await getMyOrders(userId);
-  }
-
   return (
-    <header className="sticky top-0 z-50 py-5 bg-white/70 backdrop-blur-md">
+    <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md">
       <Container className="flex items-center justify-between text-lightColor">
-        <div className="w-auto md:w-1/3 flex items-center gap-2.5 justify-start md:gap-0">
-          <MobileMenu />
-          <Logo />
-        </div>
-        <HeaderMenu />
-        <div className="w-auto md:w-1/3 flex items-center justify-end gap-5">
-          <SearchBar />
-          <CartIcon />
-          <FavoriteButton />
-
-          {user && (
+        <nav className="w-full relative bg-white">
+          <div className="flex items-center justify-between py-4 w-full transition-all">
             <Link
-              href={"/orders"}
-              className="group relative hover:text-shop_light_green hoverEffect"
+              href="/"
+              className="relative text-4xl font-semibold text-slate-700"
             >
-              <Logs />
-              <span className="absolute -top-1 -right-1 bg-shop_btn_dark_green text-white h-3.5 w-3.5 rounded-full text-xs font-semibold flex items-center justify-center">
-                {orders?.length ? orders?.length : 0}
-              </span>
+              <span className="text-green-600">go</span>cart
+              <span className="text-green-600 text-5xl leading-0">.</span>
+              <p className="absolute text-xs font-semibold -top-1 -right-8 px-3 p-0.5 rounded-full flex items-center gap-2 text-white bg-green-500">
+                plus
+              </p>
             </Link>
-          )}
 
-          <ClerkLoaded>
-            <SignedIn>
-              <UserButton />
-            </SignedIn>
-            {!user && <SignIn />}
-          </ClerkLoaded>
-        </div>
+            {/* Desktop Menu */}
+            <div className="hidden sm:flex items-center gap-4 lg:gap-8 text-slate-600">
+              <Link
+                href="/"
+                className="hover:text-shop_light_green hoverEffect text-sm"
+              >
+                Home
+              </Link>
+              <Link
+                href="/shop"
+                className="hover:text-shop_light_green hoverEffect text-sm"
+              >
+                Shop
+              </Link>
+              <Link
+                href="/"
+                className="hover:text-shop_light_green hoverEffect text-sm"
+              >
+                About
+              </Link>
+              <Link
+                href="/"
+                className="hover:text-shop_light_green hoverEffect text-sm"
+              >
+                Contact
+              </Link>
+
+              <form
+                // onSubmit={handleSearch}
+                className="hidden xl:flex items-center w-xs text-sm gap-2 bg-slate-100 px-4 py-3 rounded-full"
+              >
+                <Search size={18} className="text-slate-600" />
+                <input
+                  className="w-full bg-transparent outline-none placeholder-slate-600 text-sm"
+                  type="text"
+                  placeholder="Search products"
+                  // value={search}
+                  // onChange={(e) => setSearch(e.target.value)}
+                  required
+                />
+              </form>
+
+              <Link
+                href="/cart"
+                className="relative flex items-center gap-2 text-slate-600"
+              >
+                <ShoppingCart size={18} />
+                Cart
+                <button className="absolute -top-1 left-3 text-[8px] text-white bg-slate-600 size-3.5 rounded-full">
+                  0
+                </button>
+              </Link>
+            </div>
+          </div>
+        </nav>
       </Container>
     </header>
   );

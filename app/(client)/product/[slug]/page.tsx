@@ -19,10 +19,14 @@ const SingleProductPage = async ({
   params: Promise<{ slug: string }>;
 }) => {
   const { slug } = await params;
+
   const product = await getProductBySlug(slug);
   if (!product) {
     return notFound();
   }
+
+  console.log({ product });
+
   return (
     <Container className="flex flex-col md:flex-row gap-10 py-10">
       {product?.images && (
@@ -53,7 +57,11 @@ const SingleProductPage = async ({
             className="text-lg font-bold"
           />
           <p
-            className={`px-4 py-1.5 text-sm text-center inline-block font-semibold rounded-lg ${product?.stock === 0 ? "bg-red-100 text-red-600" : "text-green-600 bg-green-100"}`}
+            className={`px-4 py-1.5 text-sm text-center inline-block font-semibold rounded-lg ${
+              product?.stock === 0
+                ? "bg-red-100 text-red-600"
+                : "text-green-600 bg-green-100"
+            }`}
           >
             {(product?.stock as number) > 0 ? "In Stock" : "Out of Stock"}
           </p>

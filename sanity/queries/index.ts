@@ -8,30 +8,37 @@ import {
   LATEST_BLOG_QUERY,
   MY_ORDERS_QUERY,
   OTHERS_BLOG_QUERY,
-  PRODUCT_BY_SLUG_QUERY,
   SINGLE_BLOG_QUERY,
 } from "./query";
+import axios from "axios";
+import https from "https";
 
-const getCategories = async (quantity?: number) => {
-  try {
-    const query = quantity
-      ? `*[_type == 'category'] | order(name asc) [0...$quantity] {
-          ...,
-          "productCount": count(*[_type == "product" && references(^._id)])
-        }`
-      : `*[_type == 'category'] | order(name asc) {
-          ...,
-          "productCount": count(*[_type == "product" && references(^._id)])
-        }`;
-    const { data } = await sanityFetch({
-      query,
-      params: quantity ? { quantity } : {},
+let config = {
+  method: "get",
+  maxBodyLength: Infinity,
+  url: "https://sekai.local/wp-json/wc/v3/products",
+  headers: {
+    Authorization:
+      "Basic Y2tfNDNjMDkyZjhhMGYzMTVkZGMxYmNhZGY2Y2Y1YjI5MzZhZjMzY2IwYzpjc18zNDVlYzBhZTA5ODg5NmUwM2JhN2UxYWUxYjViM2FkZDYwOTNiYmVh",
+  },
+  httpsAgent: new https.Agent({
+    rejectUnauthorized: false,
+  }),
+};
+
+const getCategories = async () => {
+  return axios
+    .request({
+      ...config,
+      url: `https://sekai.local/wp-json/wc/v3/products/categories`,
+    })
+    .then((response: any) => {
+      return response.data;
+    })
+    .catch((error: any) => {
+      console.log(error);
+      return [];
     });
-    return data;
-  } catch (error) {
-    console.log("Error fetching categories", error);
-    return [];
-  }
 };
 
 const getAllBrands = async () => {
@@ -62,20 +69,22 @@ const getDealProducts = async () => {
     return [];
   }
 };
-const getProductBySlug = async (slug: string) => {
-  try {
-    const product = await sanityFetch({
-      query: PRODUCT_BY_SLUG_QUERY,
-      params: {
-        slug,
-      },
+
+async function getProductBySlug(productSlug: string) {
+  return axios
+    .request({
+      ...config,
+      url: `https://sekai.local/wp-json/wc/v3/products?slug=${productSlug}`,
+    })
+    .then((response: any) => {
+      return response.data[0];
+    })
+    .catch((error: any) => {
+      console.log(error);
+      return [];
     });
-    return product?.data || null;
-  } catch (error) {
-    console.error("Error fetching product by ID:", error);
-    return null;
-  }
-};
+}
+
 const getBrand = async (slug: string) => {
   try {
     const product = await sanityFetch({

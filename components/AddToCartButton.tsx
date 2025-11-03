@@ -9,17 +9,17 @@ import PriceFormatter from "./PriceFormatter";
 import QuantityButtons from "./QuantityButtons";
 
 interface Props {
-  product: Product;
+  product: any;
   className?: string;
 }
 
 const AddToCartButton = ({ product, className }: Props) => {
   const { addItem, getItemCount } = useStore();
-  const itemCount = getItemCount(product?._id);
-  const isOutOfStock = product?.stock === 0;
+  const itemCount = getItemCount(product?.id);
+  const isOutOfStock = product?.stock_quantity === 0;
 
   const handleAddToCart = () => {
-    if ((product?.stock as number) > itemCount) {
+    if ((product?.stock_quantity as number) > itemCount) {
       addItem(product);
       toast.success(
         `${product?.name?.substring(0, 12)}... added successfully!`

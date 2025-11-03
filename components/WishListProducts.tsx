@@ -6,10 +6,7 @@ import Container from "./Container";
 import { Heart, X } from "lucide-react";
 import { Button } from "./ui/button";
 import Link from "next/link";
-import { Product } from "@/sanity.types";
 import toast from "react-hot-toast";
-import Image from "next/image";
-import { urlFor } from "@/sanity/lib/image";
 import PriceFormatter from "./PriceFormatter";
 import AddToCartButton from "./AddToCartButton";
 
@@ -51,12 +48,12 @@ const WishListProducts = () => {
               <tbody>
                 {favoriteProduct
                   ?.slice(0, visibleProducts)
-                  ?.map((product: Product) => (
-                    <tr key={product?._id} className="border-b">
+                  ?.map((product: any) => (
+                    <tr key={product?.id} className="border-b">
                       <td className="px-2 py-4 flex items-center gap-2">
                         <X
                           onClick={() => {
-                            removeFromFavorite(product?._id);
+                            removeFromFavorite(product?.id);
                             toast.success("Product removed from wishlist");
                           }}
                           size={18}
@@ -67,8 +64,8 @@ const WishListProducts = () => {
                             href={`/product/${product?.slug?.current}`}
                             className="border rounded-md group hidden md:inline-flex"
                           >
-                            <Image
-                              src={urlFor(product?.images[0]).url()}
+                            <img
+                              src={product?.images[0].src}
                               alt={"product image"}
                               width={80}
                               height={80}
@@ -81,7 +78,9 @@ const WishListProducts = () => {
                       <td className="p-2 capitalize hidden md:table-cell">
                         {product?.categories && (
                           <p className="uppercase line-clamp-1 text-xs font-medium">
-                            {product.categories.map((cat) => cat).join(", ")}
+                            {product.categories
+                              .map((cat: any) => cat.name)
+                              .join(", ")}
                           </p>
                         )}
                       </td>
@@ -90,12 +89,12 @@ const WishListProducts = () => {
                       </td>
                       <td
                         className={`p-2 w-24 ${
-                          (product?.stock as number) > 0
+                          (product?.stock_quantity as number) > 0
                             ? "text-green-600"
                             : "text-red-600"
                         } font-medium text-sm hidden md:table-cell`}
                       >
-                        {(product?.stock as number) > 0
+                        {(product?.stock_quantity as number) > 0
                           ? "In Stock"
                           : "Out of Stock"}
                       </td>
